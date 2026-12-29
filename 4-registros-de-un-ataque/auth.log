@@ -1,0 +1,30 @@
+01:57:42 sshd: Server listening on 0.0.0.0 port 22.
+01:58:01 sshd: Connection closed by 10.20.0.66 port 45204
+01:58:12 sshd: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.20.0.66  user=root
+01:58:14 sshd: Failed password for root from 10.20.0.66 port 52522 ssh2
+01:58:15 sshd: Connection closed by authenticating user root 10.20.0.66 port 52522 [preauth]
+01:58:15 sshd: Invalid user admin from 10.20.0.66 port 46644
+01:58:15 sshd: pam_unix(sshd:auth): check pass; user unknown
+01:58:15 sshd: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.20.0.66 
+01:58:17 sshd: Failed password for invalid user admin from 10.20.0.66 port 46644 ssh2
+01:58:18 sshd: Connection closed by invalid user admin 10.20.0.66 port 46644 [preauth]
+01:58:18 sshd: Invalid user hospital from 10.20.0.66 port 46652
+01:58:18 sshd: pam_unix(sshd:auth): check pass; user unknown
+01:58:18 sshd: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.20.0.66 
+01:58:21 sshd: Failed password for invalid user hospital from 10.20.0.66 port 46652 ssh2
+01:58:22 sshd: Connection closed by invalid user hospital 10.20.0.66 port 46652 [preauth]
+01:58:22 sshd: Accepted password for recepcion from 10.20.0.66 port 46664 ssh2
+01:58:22 sshd: pam_unix(sshd:session): session opened for user recepcion(uid=1001) by recepcion(uid=0)
+01:58:22 sudo: recepcion : PWD=/home/recepcion ; USER=root ; COMMAND=/usr/bin/sh -c 'useradd -m -s /bin/bash soporte2; usermod -aG sudo soporte2'
+01:58:22 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by recepcion(uid=1001)
+01:58:22 useradd: new group: name=soporte2, GID=1003
+01:58:22 useradd: new user: name=soporte2, UID=1003, GID=1003, home=/home/soporte2, shell=/bin/bash, from=none
+01:58:22 usermod: add 'soporte2' to group 'sudo'
+01:58:22 usermod: add 'soporte2' to shadow group 'sudo'
+01:58:22 sudo: pam_unix(sudo:session): session closed for user root
+01:58:26 sudo: recepcion : PWD=/home/recepcion ; USER=root ; COMMAND=/usr/bin/truncate -s 0 /var/log/auth.log
+01:58:26 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by recepcion(uid=1001)
+01:58:26 sudo: pam_unix(sudo:session): session closed for user root
+01:58:26 sshd: Received disconnect from 10.20.0.66 port 46664:11: disconnected by user
+01:58:26 sshd: Disconnected from user recepcion 10.20.0.66 port 46664
+01:58:26 sshd: pam_unix(sshd:session): session closed for user recepcion
