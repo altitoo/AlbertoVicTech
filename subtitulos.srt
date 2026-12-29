@@ -1,0 +1,958 @@
+1
+00:00:00,460 --> 00:00:03,664
+Es 25 de diciembre, son casi las dos de la
+madrugada y en
+
+2
+00:00:03,664 --> 00:00:06,924
+el hospital solo queda el turno de noche.
+Nadie se ha dado
+
+3
+00:00:06,924 --> 00:00:09,847
+cuenta, pero alguien acaba de entrar en el
+servidor.
+
+4
+00:00:10,247 --> 00:00:12,875
+Desde que llama a la puerta hasta que se
+marcha pasan
+
+5
+00:00:12,875 --> 00:00:15,801
+veinticinco segundos. En ese rato
+encuentra una contraseña,
+
+6
+00:00:15,801 --> 00:00:18,527
+entra, se deja una forma de volver y borra
+sus huellas.
+
+7
+00:00:18,928 --> 00:00:22,073
+No tenemos cámaras ni sabemos quién ha
+sido, y lo único que
+
+8
+00:00:22,073 --> 00:00:25,325
+nos queda son los registros del servidor,
+que es el ordenador
+
+9
+00:00:25,325 --> 00:00:28,523
+donde está la página web del hospital. Los
+registros son los
+
+10
+00:00:28,523 --> 00:00:31,295
+ficheros en los que va apuntando todo lo
+que ocurre.
+
+11
+00:00:31,696 --> 00:00:35,931
+Con esos dos ficheros vamos a reconstruir
+el ataque entero, paso a paso, y vas a
+
+12
+00:00:35,931 --> 00:00:40,166
+ver que casi todo lo que hace un atacante
+deja una línea escrita en algún sitio.
+
+13
+00:00:40,566 --> 00:00:44,545
+Por el camino vas a aprender a leer un
+registro, a buscar en él con unas
+
+14
+00:00:44,545 --> 00:00:48,525
+pocas órdenes y a reconocer las fases que
+tienen casi todos los ataques.
+
+15
+00:00:48,924 --> 00:00:52,042
+Es el tercer vídeo de la serie del
+hospital. El ataque lo he
+
+16
+00:00:52,042 --> 00:00:55,211
+hecho yo, en un laboratorio mío y con un
+programa que lo hace
+
+17
+00:00:55,211 --> 00:00:58,535
+todo seguido, así que los registros que
+vas a ver son de verdad.
+
+18
+00:01:02,277 --> 00:01:05,461
+Antes de abrirlos, vamos a ver qué pasa
+cuando visitas una web.
+
+19
+00:01:05,461 --> 00:01:08,747
+Tu navegador le envía una petición al
+servidor, que viene a decir
+
+20
+00:01:08,747 --> 00:01:11,779
+«dame esta página», y el servidor la busca
+y te la devuelve.
+
+21
+00:01:12,180 --> 00:01:15,037
+Cada vez que contesta, el servidor añade
+una línea al final
+
+22
+00:01:15,037 --> 00:01:17,799
+de su registro. El fichero va creciendo en
+orden, así que
+
+23
+00:01:17,799 --> 00:01:20,318
+lo último que ha pasado está siempre abajo
+del todo.
+
+24
+00:01:20,718 --> 00:01:23,827
+Empezamos por el registro de la página
+web. Cada vez que alguien
+
+25
+00:01:23,827 --> 00:01:26,548
+abre una página, el servidor apunta una
+línea como esta.
+
+26
+00:01:26,947 --> 00:01:30,531
+Lo primero es la dirección IP, que es como
+la matrícula del
+
+27
+00:01:30,531 --> 00:01:33,993
+ordenador que ha pedido la página. Después
+viene la hora,
+
+28
+00:01:33,993 --> 00:01:37,577
+luego la página, y al final un número que
+dice cómo ha ido.
+
+29
+00:01:37,977 --> 00:01:42,079
+Ese número es muy útil. Un 200 quiere
+decir que la página existe y se la ha
+
+30
+00:01:42,079 --> 00:01:46,126
+dado, un 404 que no existe, y un 403 que
+existe, pero que no la puede ver.
+
+31
+00:01:46,527 --> 00:01:50,332
+Y detrás de ese número hay otro dato, que
+es el nombre del programa que
+
+32
+00:01:50,332 --> 00:01:54,298
+ha hecho la petición. Aquí pone que es
+Chrome en un ordenador con Windows,
+
+33
+00:01:54,298 --> 00:01:58,049
+aunque ese nombre lo escribe el propio
+programa, así que puede mentir.
+
+34
+00:01:58,450 --> 00:02:02,120
+Esta línea, por ejemplo, es de alguien que
+está mirando las citas.
+
+35
+00:02:02,120 --> 00:02:05,847
+Es una visita normal, como la mayoría de
+las líneas de un registro,
+
+36
+00:02:05,847 --> 00:02:09,574
+así que nuestro trabajo es encontrar las
+que se salen de lo normal.
+
+37
+00:02:13,310 --> 00:02:17,471
+En un servidor de verdad puede haber
+cientos de miles de líneas, así que, en
+
+38
+00:02:17,471 --> 00:02:21,632
+lugar de leerlas todas, vamos a contar
+cuántas veces aparece cada dirección.
+
+39
+00:02:22,032 --> 00:02:26,164
+Para eso utilizamos el terminal, que es
+una ventana en la que le escribes
+
+40
+00:02:26,164 --> 00:02:30,070
+órdenes al ordenador. Vamos a encadenar
+tres, y la barra vertical que
+
+41
+00:02:30,070 --> 00:02:33,749
+las separa hace que cada una le pase su
+resultado a la siguiente.
+
+42
+00:02:34,149 --> 00:02:38,720
+La primera, cut, corta cada línea y se
+queda con el primer trozo, que es
+
+43
+00:02:38,720 --> 00:02:43,165
+la dirección. La segunda, sort, las ordena
+para que las iguales queden
+
+44
+00:02:43,165 --> 00:02:48,055
+juntas. Y la tercera, uniq, junta las
+repetidas y pone al lado cuántas había.
+
+45
+00:02:48,455 --> 00:02:51,190
+Y aquí ya se ve algo. Tres direcciones han
+pedido una o
+
+46
+00:02:51,190 --> 00:02:54,025
+dos páginas, y hay una cuarta que ha
+pedido veinticuatro.
+
+47
+00:02:54,425 --> 00:02:57,501
+Podría ser alguien con mucho interés en el
+hospital, así que miro
+
+48
+00:02:57,501 --> 00:03:00,389
+también cuántas de esas páginas no
+existían, y son dieciocho.
+
+49
+00:03:00,788 --> 00:03:04,898
+Para contarlas he utilizado grep, que
+busca un texto dentro de un
+
+50
+00:03:04,898 --> 00:03:09,071
+fichero y se queda solo con las líneas en
+las que aparece. Primero
+
+51
+00:03:09,071 --> 00:03:13,055
+le pido las de esa dirección, y de esas,
+las que tienen un 404.
+
+52
+00:03:13,455 --> 00:03:17,795
+Una persona que navega por una web pulsa
+en enlaces, y los enlaces llevan a páginas
+
+53
+00:03:17,795 --> 00:03:22,135
+que existen. Quien pide dieciocho que no
+existen está probando a ver qué encuentra.
+
+54
+00:03:22,534 --> 00:03:25,866
+Eso sí, una dirección IP te lleva hasta un
+ordenador, y todavía
+
+55
+00:03:25,866 --> 00:03:29,251
+no sabes quién lo estaba utilizando.
+Incluso puede ser el equipo
+
+56
+00:03:29,251 --> 00:03:32,424
+de otra víctima, así que con esto no
+podemos acusar a nadie.
+
+57
+00:03:32,824 --> 00:03:36,110
+Así que ya tenemos a quién seguir. A
+partir de ahora solo
+
+58
+00:03:36,110 --> 00:03:39,281
+miramos lo que ha hecho la dirección que
+termina en 66.
+
+59
+00:03:43,009 --> 00:03:46,639
+Lo primero aparece en el otro fichero, el
+registro de accesos, que apunta
+
+60
+00:03:46,639 --> 00:03:50,020
+quién intenta entrar en el servidor.
+Alguien se ha conectado y se ha
+
+61
+00:03:50,020 --> 00:03:53,350
+ido sin decir nada, y a los seis segundos
+hace lo mismo con la web.
+
+62
+00:03:53,751 --> 00:03:56,727
+Eso es un escaneo, que es ir preguntando a
+un ordenador qué
+
+63
+00:03:56,727 --> 00:03:59,805
+puertas tiene abiertas y qué programa hay
+detrás de cada una.
+
+64
+00:04:00,205 --> 00:04:03,885
+Esas puertas se llaman puertos, y un
+ordenador tiene más de
+
+65
+00:04:03,885 --> 00:04:07,440
+sesenta y cinco mil. Cada programa que
+atiende a gente de
+
+66
+00:04:07,440 --> 00:04:11,058
+fuera escucha en el suyo. La web está en
+el 80, y en el 22
+
+67
+00:04:11,058 --> 00:04:14,614
+está SSH, que sirve para manejar el
+servidor a distancia.
+
+68
+00:04:15,014 --> 00:04:18,871
+Para saber si un puerto está abierto, el
+atacante pide conexión, y si hay un
+
+69
+00:04:18,871 --> 00:04:22,729
+programa detrás, le contesta. Muchas veces
+le dice también qué versión es, y
+
+70
+00:04:22,729 --> 00:04:26,739
+con eso puede buscar si tiene algún fallo
+conocido, como el del vídeo anterior.
+
+71
+00:04:27,139 --> 00:04:31,428
+En este caso, además, nos lo pone muy
+fácil, porque el programa que ha utilizado
+
+72
+00:04:31,428 --> 00:04:35,824
+se presenta con su nombre. Aquí pone Nmap,
+que es el más conocido para hacer esto.
+
+73
+00:04:36,225 --> 00:04:39,889
+Un atacante con más cuidado cambiaría ese
+nombre, así que puedes
+
+74
+00:04:39,889 --> 00:04:43,552
+tener un escaneo delante y que Nmap no
+aparezca por ningún lado.
+
+75
+00:04:43,952 --> 00:04:46,520
+En la línea de tiempo apuntamos la primera
+fase, que es el
+
+76
+00:04:46,520 --> 00:04:49,042
+reconocimiento. Todavía no ha entrado,
+solo está mirando.
+
+77
+00:04:52,776 --> 00:04:56,031
+En cuanto sabe que hay una página web,
+empieza a pedir
+
+78
+00:04:56,031 --> 00:04:59,466
+páginas que nadie le ha enseñado: admin,
+login, config, y
+
+79
+00:04:59,466 --> 00:05:03,021
+phpMyAdmin, que es un programa para
+manejar bases de datos.
+
+80
+00:05:03,422 --> 00:05:07,142
+Son nombres habituales que saca de una
+lista, con un programa que los va
+
+81
+00:05:07,142 --> 00:05:10,913
+probando. Se nota en la hora, porque en
+dos segundos ha pedido dieciséis.
+
+82
+00:05:11,314 --> 00:05:14,369
+A esto se le llama enumerar, y funciona
+porque casi todos
+
+83
+00:05:14,369 --> 00:05:17,317
+ponemos los mismos nombres a las cosas.
+Esas listas son
+
+84
+00:05:17,317 --> 00:05:20,319
+públicas, y algunas tienen cientos de
+miles de palabras.
+
+85
+00:05:20,720 --> 00:05:24,461
+Si te fijas en los resultados, casi todos
+son 404, pero de
+
+86
+00:05:24,461 --> 00:05:28,073
+repente la carpeta backup contesta con un
+403. Es decir,
+
+87
+00:05:28,073 --> 00:05:31,880
+que no se la enseña, pero le acaba de
+confirmar que existe.
+
+88
+00:05:32,279 --> 00:05:35,092
+Si hubiera contestado también con un 404,
+el atacante
+
+89
+00:05:35,092 --> 00:05:38,064
+habría pasado de largo. Por eso muchas
+webs dan la misma
+
+90
+00:05:38,064 --> 00:05:41,141
+respuesta cuando algo no existe y cuando
+no lo puedes ver.
+
+91
+00:05:41,541 --> 00:05:46,880
+Backup significa copia de seguridad, así
+que sigue por ahí y va probando
+
+92
+00:05:46,880 --> 00:05:51,773
+nombres de ficheros zip, que son carpetas
+comprimidas. site.zip no
+
+93
+00:05:51,773 --> 00:05:56,814
+existe, www.zip tampoco, y a la tercera,
+web.zip le devuelve un 200.
+
+94
+00:05:57,214 --> 00:06:01,572
+Se la ha llevado. Alguien había dejado una
+copia de la página dentro de la
+
+95
+00:06:01,572 --> 00:06:06,046
+propia página, seguramente para un
+momento, y se había olvidado de quitarla.
+
+96
+00:06:09,776 --> 00:06:14,063
+Para saber qué ha conseguido, abrimos
+nosotros esa misma copia. Dentro hay
+
+97
+00:06:14,063 --> 00:06:18,176
+un fichero de configuración con un
+usuario, recepcion, y su contraseña.
+
+98
+00:06:18,576 --> 00:06:21,628
+Es habitual que la contraseña esté escrita
+ahí, porque la web la
+
+99
+00:06:21,628 --> 00:06:24,774
+necesita para conectarse ella sola a la
+base de datos. El problema
+
+100
+00:06:24,774 --> 00:06:27,634
+ha sido dejar una copia donde la podía
+descargar cualquiera.
+
+101
+00:06:28,035 --> 00:06:31,408
+Es la contraseña de la base de datos, que
+es donde la web guarda la
+
+102
+00:06:31,408 --> 00:06:34,881
+información, y en principio no sirve para
+entrar en el servidor. Pero
+
+103
+00:06:34,881 --> 00:06:38,859
+ahora abrimos el registro de accesos y
+vemos lo que hace tres segundos después.
+
+104
+00:06:39,259 --> 00:06:43,535
+Intenta entrar con el usuario root, que es
+el administrador, y falla.
+
+105
+00:06:43,535 --> 00:06:47,378
+Prueba con admin y falla. Prueba con
+hospital y también falla.
+
+106
+00:06:47,778 --> 00:06:52,480
+Si te fijas, con admin y con hospital el
+registro añade «invalid user», usuario
+
+107
+00:06:52,480 --> 00:06:57,004
+no válido. Quiere decir que esos dos no
+existen en este servidor, y root sí.
+
+108
+00:06:57,404 --> 00:07:00,589
+Cuando alguien no sabe la contraseña, lo
+normal es que pruebe
+
+109
+00:07:00,589 --> 00:07:03,773
+miles con el mismo usuario, y eso se llama
+fuerza bruta. Aquí
+
+110
+00:07:03,773 --> 00:07:06,957
+es al revés, porque ya tiene una
+contraseña y va cambiando de
+
+111
+00:07:06,957 --> 00:07:09,932
+usuario, así que con unos pocos intentos
+le puede bastar.
+
+112
+00:07:10,333 --> 00:07:15,076
+Y a la cuarta, con el usuario recepcion,
+el registro cambia de palabra. Hasta ahora
+
+113
+00:07:15,076 --> 00:07:19,704
+ponía «failed», que significa fallido, y
+en esta línea pone «accepted», aceptado.
+
+114
+00:07:20,105 --> 00:07:23,719
+Así que alguien había puesto la misma
+contraseña en los dos sitios. Con una
+
+115
+00:07:23,719 --> 00:07:27,284
+copia olvidada y una contraseña repetida
+ha tenido suficiente para entrar.
+
+116
+00:07:27,685 --> 00:07:30,715
+En el informe tenemos que poner las dos
+cosas, porque si solo
+
+117
+00:07:30,715 --> 00:07:33,944
+cambiamos la contraseña, la copia seguiría
+ahí para el siguiente.
+
+118
+00:07:37,677 --> 00:07:39,743
+Ya está dentro, y en ese mismo segundo
+crea
+
+119
+00:07:39,743 --> 00:07:41,617
+un usuario nuevo que se llama soporte2.
+
+120
+00:07:42,016 --> 00:07:46,298
+Crear usuarios es algo que solo puede
+hacer el administrador. En Linux, que es
+
+121
+00:07:46,298 --> 00:07:50,469
+el sistema de este servidor, hay una orden
+que se llama sudo y que te presta
+
+122
+00:07:50,469 --> 00:07:54,641
+sus permisos durante un momento, y la
+cuenta de recepción la podía utilizar.
+
+123
+00:07:55,040 --> 00:07:58,505
+Ese es otro fallo, porque en recepción
+nadie tiene que administrar
+
+124
+00:07:58,505 --> 00:08:01,655
+el servidor. Cada cuenta debería tener
+solo los permisos que
+
+125
+00:08:01,655 --> 00:08:05,015
+necesita para su trabajo, y a eso se le
+llama mínimo privilegio.
+
+126
+00:08:05,415 --> 00:08:07,714
+El nombre está muy bien elegido, porque si
+alguien lo ve
+
+127
+00:08:07,714 --> 00:08:10,096
+dentro de un mes, va a pensar que es del
+servicio técnico.
+
+128
+00:08:10,495 --> 00:08:14,109
+Y justo después lo mete en el grupo de
+administradores. Con eso, aunque cambies
+
+129
+00:08:14,109 --> 00:08:17,586
+la contraseña de recepción, puede volver
+cuando quiera con su propia cuenta.
+
+130
+00:08:17,985 --> 00:08:21,297
+A esta fase se le llama mantener el
+acceso. Por eso, después
+
+131
+00:08:21,297 --> 00:08:24,332
+de un ataque, además de cerrar la puerta
+por la que han
+
+132
+00:08:24,332 --> 00:08:27,312
+entrado, hay que comprobar si han dejado
+otra abierta.
+
+133
+00:08:31,043 --> 00:08:33,754
+La última orden es esta, y deja vacío el
+registro de
+
+134
+00:08:33,754 --> 00:08:36,413
+accesos del servidor, el mismo que estamos
+leyendo.
+
+135
+00:08:36,812 --> 00:08:41,035
+Entonces, ¿cómo es que lo podemos leer?
+Pues porque el hospital enviaba una
+
+136
+00:08:41,035 --> 00:08:45,314
+copia de cada línea a otro ordenador en el
+mismo momento en que se escribía.
+
+137
+00:08:45,714 --> 00:08:48,819
+El atacante ha borrado el original, pero
+la copia estaba
+
+138
+00:08:48,819 --> 00:08:51,869
+fuera de su alcance. Y en ella aparece
+también la orden
+
+139
+00:08:51,869 --> 00:08:54,864
+de borrar, así que sabemos que ha
+intentado ocultarlo.
+
+140
+00:08:55,264 --> 00:08:58,350
+Para que esto funcione, el otro ordenador
+solo tiene que
+
+141
+00:08:58,350 --> 00:09:01,546
+aceptar líneas nuevas. Así, aunque el
+atacante controle el
+
+142
+00:09:01,546 --> 00:09:04,798
+servidor entero, lo que ya se ha enviado
+se queda guardado.
+
+143
+00:09:05,197 --> 00:09:08,433
+Los programas que juntan los registros de
+todos los equipos en
+
+144
+00:09:08,433 --> 00:09:11,511
+un mismo sitio y los relacionan entre
+ellos se llaman SIEM.
+
+145
+00:09:11,912 --> 00:09:15,533
+Para que las líneas encajen, todos los
+equipos tienen que tener
+
+146
+00:09:15,533 --> 00:09:19,328
+el reloj en hora. Si uno va cinco minutos
+retrasado, puede parecer
+
+147
+00:09:19,328 --> 00:09:22,663
+que el atacante ha entrado antes de
+acercarse a la puerta.
+
+148
+00:09:23,062 --> 00:09:26,963
+Y ahí se pueden escribir reglas, como
+esta: si una dirección falla tres
+
+149
+00:09:26,963 --> 00:09:31,084
+veces y a la siguiente entra, avísame. Un
+fallo suelto le pasa a cualquiera
+
+150
+00:09:31,084 --> 00:09:35,039
+que se equivoca al teclear, pero los
+cuatro juntos ya cuentan otra cosa.
+
+151
+00:09:35,440 --> 00:09:39,988
+He probado esa regla con nuestro registro
+y salta a la una, cincuenta y ocho minutos
+
+152
+00:09:39,988 --> 00:09:44,265
+y veintidós segundos, es decir, cuatro
+segundos antes de que borre las huellas.
+
+153
+00:09:47,976 --> 00:09:51,582
+Ahora podemos ver el ataque completo. Mira
+qué hay, encuentra un
+
+154
+00:09:51,582 --> 00:09:55,356
+punto débil, entra, se asegura de poder
+volver y borra las huellas.
+
+155
+00:09:55,756 --> 00:09:58,626
+Vamos a ver si lo reconoces tú. Te pongo
+una línea del
+
+156
+00:09:58,626 --> 00:10:01,814
+registro, y tienes unos segundos para
+pensar de qué fase es.
+
+157
+00:10:07,215 --> 00:10:09,759
+Es la cuarta, la de asegurarse de poder
+volver, porque
+
+158
+00:10:09,759 --> 00:10:12,491
+está haciendo administrador al usuario que
+acaba de crear.
+
+159
+00:10:12,892 --> 00:10:15,668
+Y ahora esta otra, que es del registro de
+la web.
+
+160
+00:10:21,067 --> 00:10:24,159
+Esta es de la segunda, cuando todavía está
+buscando. El
+
+161
+00:10:24,159 --> 00:10:27,193
+403 es el que le ha confirmado que esa
+carpeta existe.
+
+162
+00:10:27,594 --> 00:10:30,868
+Casi todos los ataques siguen un orden
+parecido, aunque cambien las técnicas
+
+163
+00:10:30,868 --> 00:10:34,056
+y aunque tarden meses en lugar de
+segundos. Por eso ayuda tanto conocerlo,
+
+164
+00:10:34,056 --> 00:10:37,417
+porque si encuentras una fase, ya sabes
+qué tienes que buscar antes y después.
+
+165
+00:10:37,817 --> 00:10:41,054
+De hecho, hay un catálogo público y
+gratuito, que se llama
+
+166
+00:10:41,054 --> 00:10:44,292
+MITRE ATT&CK, con las técnicas que se han
+visto en ataques
+
+167
+00:10:44,292 --> 00:10:47,810
+reales. Cada una tiene su código, y las
+cinco de hoy están ahí.
+
+168
+00:10:48,210 --> 00:10:52,336
+Y si lo miras desde el otro lado, son
+cinco oportunidades de pararlo. Sin
+
+169
+00:10:52,336 --> 00:10:56,519
+esa copia, o con una contraseña distinta,
+el ataque se habría quedado ahí.
+
+170
+00:10:56,919 --> 00:10:59,413
+También habría servido una alerta que
+avisara de que alguien
+
+171
+00:10:59,413 --> 00:11:01,740
+de fuera entra a las dos de la mañana el
+día de Navidad.
+
+172
+00:11:05,476 --> 00:11:09,127
+Son las ocho de la mañana y en el hospital
+ya saben lo que ha pasado.
+
+173
+00:11:09,127 --> 00:11:12,672
+Lo primero es desconectar el servidor de
+la red, pero sin apagarlo,
+
+174
+00:11:12,672 --> 00:11:16,322
+porque en la memoria puede haber
+información que se pierde al apagar.
+
+175
+00:11:16,722 --> 00:11:19,578
+Después guardan una copia del disco y de
+los registros,
+
+176
+00:11:19,578 --> 00:11:22,017
+para poder investigar sin tocar los
+originales.
+
+177
+00:11:22,418 --> 00:11:26,506
+Luego cierran todo lo que ha utilizado.
+Borran la cuenta soporte2, cambian la
+
+178
+00:11:26,506 --> 00:11:30,701
+contraseña en todos los sitios donde
+estaba puesta y quitan la copia de la web.
+
+179
+00:11:31,101 --> 00:11:34,552
+Y como ha tenido permisos de
+administrador, puede haber dejado algo
+
+180
+00:11:34,552 --> 00:11:38,156
+más que no sale en estos registros. Lo más
+seguro es volver a instalar
+
+181
+00:11:38,156 --> 00:11:41,194
+el servidor, con una copia de los datos
+anterior al ataque.
+
+182
+00:11:41,595 --> 00:11:44,473
+Si te quedas con tres cosas de este vídeo,
+que sean estas:
+
+183
+00:11:44,473 --> 00:11:47,401
+una contraseña distinta en cada sitio,
+ninguna copia dentro
+
+184
+00:11:47,401 --> 00:11:50,330
+de la web y los registros guardados
+también en otro equipo.
+
+185
+00:11:50,730 --> 00:11:53,608
+Si quieres practicar, te dejo los dos
+registros en la
+
+186
+00:11:53,608 --> 00:11:56,377
+descripción, tal y como han salido del
+laboratorio,
+
+187
+00:11:56,377 --> 00:11:59,310
+para que intentes reconstruirlo tú desde
+el principio.
+
+188
+00:11:59,710 --> 00:12:03,627
+Nos queda por saber dónde acaban las
+contraseñas y los datos que se roban en
+
+189
+00:12:03,627 --> 00:12:07,595
+un ataque así. Muchas veces se venden en
+páginas a las que no se puede entrar
+
+190
+00:12:07,595 --> 00:12:11,461
+con un navegador normal, y en el siguiente
+vídeo te explico cómo funcionan.
+
+191
+00:12:11,860 --> 00:12:15,282
+Si te ha gustado, suscríbete, y dime en
+los comentarios en qué momento
+
+192
+00:12:15,282 --> 00:12:18,360
+habrías pillado tú al atacante. ¡Nos vemos
+en el próximo vídeo!
