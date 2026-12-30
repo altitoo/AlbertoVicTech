@@ -1,0 +1,2 @@
+alert tcp any any -> any any (msg:"ESCANEO muchos puertos en un minuto"; flags:S; threshold:type both, track by_src, count 20, seconds 60; sid:5; rev:1;)
+alert tcp any any -> any any (msg:"PRUEBA limite bajado a 3"; flags:S; threshold:type both, track by_src, count 3, seconds 5; sid:6; rev:1;)

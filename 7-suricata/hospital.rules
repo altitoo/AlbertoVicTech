@@ -1,0 +1,4 @@
+alert tcp any any -> any any (msg:"ESCANEO muchos puertos en poco tiempo"; flags:S; threshold:type both, track by_src, count 20, seconds 5; sid:1; rev:1;)
+alert http any any -> any any (msg:"ESCANEO sonda de nmap"; http.user_agent; content:"Nmap"; nocase; sid:2; rev:1;)
+alert http any any -> any any (msg:"WEB intento de inyeccion SQL"; http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; sid:3; rev:1;)
+alert http any any -> any any (msg:"WEB alguien pide la carpeta .git"; http.uri; content:"/.git/"; startswith; sid:4; rev:1;)
