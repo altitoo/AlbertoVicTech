@@ -1,0 +1,909 @@
+1
+00:00:00,460 --> 00:00:02,936
+Esta página está funcionando ahora mismo,
+y quien
+
+2
+00:00:02,936 --> 00:00:05,515
+entra en ella no puede saber en qué
+ordenador está.
+
+3
+00:00:05,915 --> 00:00:09,761
+La página tampoco sabe quién ha entrado.
+Es una página de la Dark Web, y en
+
+4
+00:00:09,761 --> 00:00:13,761
+este vídeo vas a ver cómo funciona todo
+esto por dentro, empezando desde cero.
+
+5
+00:00:14,160 --> 00:00:17,965
+Detrás está Tor, una red gratuita que
+esconde desde dónde te conectas.
+
+6
+00:00:17,965 --> 00:00:21,661
+Si entro en una página sin Tor, en su
+registro aparece mi dirección,
+
+7
+00:00:21,661 --> 00:00:25,248
+que termina en veinte. Si entro con Tor,
+aparece otra, que termina
+
+8
+00:00:25,248 --> 00:00:28,346
+en cuarenta y dos y es de un ordenador que
+está en medio.
+
+9
+00:00:28,746 --> 00:00:32,006
+Esa página no sabe que he sido yo, y el
+ordenador que está en medio,
+
+10
+00:00:32,006 --> 00:00:35,027
+que es quien le ha llevado mi petición,
+tampoco sabe quién soy.
+
+11
+00:00:35,426 --> 00:00:38,788
+Para entenderlo, vamos a ver qué se sabe
+de ti cuando navegas,
+
+12
+00:00:38,788 --> 00:00:42,095
+qué es cifrar, cómo reparte Tor la
+información, qué hay en la
+
+13
+00:00:42,095 --> 00:00:45,511
+Dark Web y en qué casos te pueden
+descubrir aunque lo utilices.
+
+14
+00:00:45,911 --> 00:00:49,550
+Es el cuarto vídeo de la serie del
+hospital. En el anterior han
+
+15
+00:00:49,550 --> 00:00:53,247
+robado una contraseña de una copia
+olvidada, y muchas veces esos
+
+16
+00:00:53,247 --> 00:00:57,174
+datos acaban a la venta en páginas que
+solo funcionan dentro de Tor.
+
+17
+00:01:00,909 --> 00:01:04,854
+Empezamos por lo que pasa cuando abres una
+página sin Tor. Tu ordenador
+
+18
+00:01:04,854 --> 00:01:08,577
+le envía un mensaje al ordenador donde
+está guardada la página, que
+
+19
+00:01:08,577 --> 00:01:12,022
+se llama servidor, y el servidor le
+contesta con el contenido.
+
+20
+00:01:12,421 --> 00:01:15,315
+Para que ese mensaje llegue tiene que
+llevar dos direcciones,
+
+21
+00:01:15,315 --> 00:01:18,350
+igual que una carta. Una es la de destino,
+y la otra es la tuya,
+
+22
+00:01:18,350 --> 00:01:21,385
+para que el servidor sepa a dónde tiene
+que enviar la respuesta.
+
+23
+00:01:21,786 --> 00:01:25,710
+Son las direcciones IP que ya hemos visto
+en los registros. La tuya te
+
+24
+00:01:25,710 --> 00:01:29,635
+la da tu proveedor de internet, que es la
+empresa a la que le pagas la
+
+25
+00:01:29,635 --> 00:01:33,280
+conexión, así que sabe perfectamente a qué
+cliente se la ha dado.
+
+26
+00:01:33,680 --> 00:01:37,148
+Además, todo lo que envías pasa por sus
+equipos. Por eso, en cada
+
+27
+00:01:37,148 --> 00:01:40,457
+mensaje ve quién eres tú y con qué página
+te estás conectando.
+
+28
+00:01:40,856 --> 00:01:44,373
+Lo que va dentro del sobre suele ir
+protegido. Si la dirección
+
+29
+00:01:44,373 --> 00:01:48,003
+de la página empieza por https, el
+contenido viaja cifrado, y tu
+
+30
+00:01:48,003 --> 00:01:51,576
+proveedor no puede leer lo que escribes ni
+lo que te contestan.
+
+31
+00:01:51,977 --> 00:01:55,516
+Pero las direcciones van por fuera, porque
+sin ellas el mensaje no llegaría.
+
+32
+00:01:55,516 --> 00:01:58,870
+Y solo con eso ya se sabe mucho de una
+persona. Imagínate que alguien se
+
+33
+00:01:58,870 --> 00:02:02,037
+conecta tres veces en una semana a la web
+de un centro de oncología.
+
+34
+00:02:02,438 --> 00:02:05,888
+Mucha gente piensa que esto se arregla con
+la ventana de incógnito.
+
+35
+00:02:05,888 --> 00:02:09,235
+Esa ventana borra el historial de tu
+ordenador cuando la cierras,
+
+36
+00:02:09,235 --> 00:02:12,427
+pero los mensajes salen con las mismas
+direcciones de siempre.
+
+37
+00:02:12,828 --> 00:02:17,135
+Otra opción es una VPN, que es un servicio
+que hace de intermediario. Tú se
+
+38
+00:02:17,135 --> 00:02:21,500
+lo envías todo cifrado y él se conecta a
+la página por ti, así que la página
+
+39
+00:02:21,500 --> 00:02:25,520
+ve su dirección, y tu proveedor solo ve
+que estás hablando con la VPN.
+
+40
+00:02:25,920 --> 00:02:29,433
+Eso ayuda, pero ahora hay otra empresa que
+tiene los dos datos, y
+
+41
+00:02:29,433 --> 00:02:33,216
+te tienes que fiar de ella. La idea de Tor
+es repartir esa información
+
+42
+00:02:33,216 --> 00:02:36,513
+entre varios ordenadores, para que ninguno
+la tenga completa.
+
+43
+00:02:40,242 --> 00:02:43,602
+Para repartirla, Tor utiliza el cifrado,
+así que primero vamos a
+
+44
+00:02:43,602 --> 00:02:47,066
+ver qué es. Cifrar es transformar un
+mensaje siguiendo unas reglas
+
+45
+00:02:47,066 --> 00:02:50,530
+y con una clave, para que solo lo pueda
+leer quien tenga la clave.
+
+46
+00:02:50,930 --> 00:02:54,469
+Un ejemplo muy sencillo, que ya utilizaban
+los romanos, es cambiar cada
+
+47
+00:02:54,469 --> 00:02:58,009
+letra por la que está tres puestos más
+adelante en el abecedario. La ce
+
+48
+00:02:58,009 --> 00:03:01,549
+pasa a ser una efe, la i pasa a ser una
+ele, y así con toda la palabra.
+
+49
+00:03:01,949 --> 00:03:05,873
+En este caso la clave es el número tres.
+Quien la sabe, retrocede tres
+
+50
+00:03:05,873 --> 00:03:10,134
+letras y lee la palabra, y quien no la
+sabe solo ve unas letras sin sentido.
+
+51
+00:03:10,533 --> 00:03:14,087
+Esta se adivina enseguida, porque solo hay
+veinticinco claves
+
+52
+00:03:14,087 --> 00:03:17,640
+posibles. Las que utiliza tu navegador son
+números enormes, y
+
+53
+00:03:17,640 --> 00:03:21,543
+probarlos todos llevaría mucho más tiempo
+que la edad del universo.
+
+54
+00:03:21,943 --> 00:03:25,419
+Y nos queda un problema. Si quiero
+enviarte algo cifrado y no nos
+
+55
+00:03:25,419 --> 00:03:29,108
+conocemos, ¿cómo te paso la clave sin que
+la vea nadie por el camino?
+
+56
+00:03:29,508 --> 00:03:32,599
+Se resuelve con dos claves que van en
+pareja. Una es pública, y
+
+57
+00:03:32,599 --> 00:03:35,590
+funciona como un candado abierto que vas
+repartiendo, de modo
+
+58
+00:03:35,590 --> 00:03:38,730
+que cualquiera puede cerrar una caja con
+él. La otra es privada,
+
+59
+00:03:38,730 --> 00:03:41,672
+la tienes solo tú, y es la única llave que
+abre ese candado.
+
+60
+00:03:42,073 --> 00:03:45,480
+Cada ordenador de la red Tor tiene su
+pareja de claves,
+
+61
+00:03:45,480 --> 00:03:49,072
+y tu navegador las utiliza para acordar
+una clave distinta
+
+62
+00:03:49,072 --> 00:03:52,294
+con cada uno. Con esto ya podemos ver cómo
+funciona.
+
+63
+00:03:56,009 --> 00:04:00,006
+Imagínate que quieres enviar una carta sin
+que nadie sepa a la vez que es tuya
+
+64
+00:04:00,006 --> 00:04:03,849
+y a quién va. La metes en un sobre, ese
+sobre en otro, y ese en un tercero.
+
+65
+00:04:04,849 --> 00:04:07,885
+Cada sobre solo lo puede abrir una
+persona, y dentro encuentra
+
+66
+00:04:07,885 --> 00:04:11,067
+únicamente a quién se lo tiene que pasar.
+Tor hace esto mismo con
+
+67
+00:04:11,067 --> 00:04:14,199
+lo que envías, pero en lugar de sobres
+utiliza capas de cifrado.
+
+68
+00:04:14,599 --> 00:04:18,130
+De ahí viene el nombre. Tor son las siglas
+de The Onion Routing,
+
+69
+00:04:18,130 --> 00:04:21,716
+que significa algo así como el
+enrutamiento de la cebolla, porque
+
+70
+00:04:21,716 --> 00:04:25,081
+los datos van envueltos en capas y en cada
+paso se quita una.
+
+71
+00:04:25,482 --> 00:04:28,152
+La idea salió en los años noventa de un
+laboratorio de la
+
+72
+00:04:28,152 --> 00:04:31,009
+Marina de Estados Unidos, que quería
+comunicarse por internet
+
+73
+00:04:31,009 --> 00:04:33,399
+sin que se supiera quién estaba hablando
+con quién.
+
+74
+00:04:33,798 --> 00:04:38,024
+Pero si en esa red solo hubiera militares,
+cualquier mensaje que saliera de
+
+75
+00:04:38,024 --> 00:04:42,250
+ella sería de un militar. Necesitaban
+mezclarse con mucha gente, así que se
+
+76
+00:04:42,250 --> 00:04:46,701
+abrió a todo el mundo, y ahora la mantiene
+una organización sin ánimo de lucro.
+
+77
+00:04:47,100 --> 00:04:50,332
+Las personas que se van pasando la carta
+son ordenadores de
+
+78
+00:04:50,332 --> 00:04:53,728
+voluntarios, que se llaman nodos. El día
+que he preparado este
+
+79
+00:04:53,728 --> 00:04:57,399
+vídeo había más de diez mil, repartidos
+por setenta y nueve países.
+
+80
+00:04:57,798 --> 00:05:02,931
+Para utilizarla te descargas el navegador
+de Tor, que es gratuito. Cuando abres
+
+81
+00:05:02,931 --> 00:05:08,128
+una página, él elige tres de esos nodos,
+prepara las capas y se encarga de todo.
+
+82
+00:05:11,843 --> 00:05:16,277
+Vamos a seguir un mensaje y a apuntar lo
+que sabe cada nodo. Tu navegador
+
+83
+00:05:16,277 --> 00:05:20,469
+coge lo que quieres pedir y lo cifra tres
+veces. Empieza con la clave
+
+84
+00:05:20,469 --> 00:05:24,600
+del tercero, encima pone la del segundo y
+por fuera, la del primero.
+
+85
+00:05:25,000 --> 00:05:28,571
+El primero es el nodo de entrada. Quita su
+capa y sabe quién
+
+86
+00:05:28,571 --> 00:05:32,439
+eres, porque le llega de ti, pero no sabe
+qué página quieres ver.
+
+87
+00:05:32,839 --> 00:05:36,222
+Se lo pasa al nodo del medio, que quita la
+segunda capa. Este no sabe
+
+88
+00:05:36,222 --> 00:05:39,752
+quién eres ni adónde vas, solo que tiene
+que llevarlo de un nodo a otro.
+
+89
+00:05:40,153 --> 00:05:44,440
+Y el tercero, el nodo de salida, quita la
+última capa y ve qué página
+
+90
+00:05:44,440 --> 00:05:48,603
+es, así que se conecta con ella. Pero no
+sabe que la has pedido tú.
+
+91
+00:05:49,002 --> 00:05:51,978
+Si pones las tres fichas juntas, verás que
+ninguno tiene
+
+92
+00:05:51,978 --> 00:05:54,794
+los dos datos a la vez, y esa es toda la
+idea de Tor.
+
+93
+00:05:55,194 --> 00:05:59,434
+La respuesta vuelve por el mismo camino.
+Cada nodo le va poniendo su capa, y
+
+94
+00:05:59,434 --> 00:06:03,841
+como tu navegador tiene las tres claves,
+las quita todas y te enseña la página.
+
+95
+00:06:04,242 --> 00:06:08,093
+Además, todo viaja en paquetes del mismo
+tamaño, de unos quinientos
+
+96
+00:06:08,093 --> 00:06:12,290
+bytes, para que sea más difícil reconocer
+lo que envías por lo que ocupa.
+
+97
+00:06:12,689 --> 00:06:15,458
+El camino también va cambiando. A los diez
+minutos, las
+
+98
+00:06:15,458 --> 00:06:18,175
+páginas nuevas que abras saldrán por otros
+nodos, y el
+
+99
+00:06:18,175 --> 00:06:21,094
+único que se mantiene durante unos meses
+es el de entrada.
+
+100
+00:06:21,495 --> 00:06:25,141
+Eso también es por seguridad. Si alguien
+controla el primer nodo y el
+
+101
+00:06:25,141 --> 00:06:28,787
+último de tu camino, puede llegar a saber
+qué visitas. Y si cambiaras
+
+102
+00:06:28,787 --> 00:06:32,328
+de entrada cada poco, tarde o temprano te
+tocaría uno de los suyos.
+
+103
+00:06:36,043 --> 00:06:38,980
+Esto se puede comprobar, así que he
+montado una red Tor
+
+104
+00:06:38,980 --> 00:06:41,970
+completa en mi ordenador, separada de
+internet, con once
+
+105
+00:06:41,970 --> 00:06:44,960
+nodos, una página web y un equipo que hace
+de visitante.
+
+106
+00:06:45,360 --> 00:06:48,769
+En cada uno he dejado un programa que
+apunta todos los mensajes que
+
+107
+00:06:48,769 --> 00:06:52,127
+pasan por él. Y ahora pido la página de
+las citas a través de Tor.
+
+108
+00:06:52,526 --> 00:06:56,159
+Empiezo por el nodo de entrada. Aquí se ve
+mi dirección, la
+
+109
+00:06:56,159 --> 00:07:00,039
+que termina en veinte, y la del siguiente
+nodo. La de la página
+
+110
+00:07:00,039 --> 00:07:03,548
+no aparece, y si intento leer el
+contenido, me sale esto.
+
+111
+00:07:03,949 --> 00:07:06,970
+El del medio recibe un mensaje de la
+dirección que termina en
+
+112
+00:07:06,970 --> 00:07:09,843
+treinta y tres y se lo pasa a la que
+termina en cuarenta y
+
+113
+00:07:09,843 --> 00:07:12,865
+dos, que son otros dos nodos. Aquí no
+aparece ni mi dirección
+
+114
+00:07:12,865 --> 00:07:15,689
+ni la de la página, y el contenido tampoco
+se puede leer.
+
+115
+00:07:16,088 --> 00:07:19,708
+Y en el de salida ya se ve lo que he
+pedido, barra citas,
+
+116
+00:07:19,708 --> 00:07:23,011
+y la dirección del servidor. Lo que falta
+es la mía.
+
+117
+00:07:23,411 --> 00:07:27,047
+Fíjate en que este último ha podido leer
+mi petición. Es porque
+
+118
+00:07:27,047 --> 00:07:30,683
+mi página de prueba no utiliza https, y
+desde el nodo de salida
+
+119
+00:07:30,683 --> 00:07:34,089
+hasta la página el mensaje va tal y como
+lo has enviado tú.
+
+120
+00:07:34,488 --> 00:07:38,181
+De eso ya se han aprovechado. En dos mil
+veinte se descubrió que alguien
+
+121
+00:07:38,181 --> 00:07:41,924
+había llegado a controlar casi una cuarta
+parte de las salidas de la red,
+
+122
+00:07:41,924 --> 00:07:45,411
+y a algunas páginas les quitaba el cifrado
+para robar criptomonedas.
+
+123
+00:07:49,142 --> 00:07:52,332
+Con esto puedes entrar en páginas
+normales, pero también hay
+
+124
+00:07:52,332 --> 00:07:55,522
+páginas que solo existen dentro de Tor. Su
+dirección termina
+
+125
+00:07:55,522 --> 00:07:58,766
+en punto onion, y ahí tampoco se sabe en
+qué ordenador están.
+
+126
+00:07:59,165 --> 00:08:02,591
+Son direcciones muy largas, de cincuenta y
+seis letras y números,
+
+127
+00:08:02,591 --> 00:08:05,752
+porque salen de la clave pública de la
+propia página. Así el
+
+128
+00:08:05,752 --> 00:08:08,967
+navegador puede comprobar que está
+hablando con la de verdad.
+
+129
+00:08:09,367 --> 00:08:12,876
+En ese caso, tú pones tres nodos y la
+página pone otros tres, y os
+
+130
+00:08:12,876 --> 00:08:16,226
+encontráis en el medio sin que ninguno
+sepa dónde está el otro.
+
+131
+00:08:16,627 --> 00:08:20,189
+La página del principio es una de ellas, y
+la he puesto yo en mi
+
+132
+00:08:20,189 --> 00:08:24,086
+laboratorio. Donde antes aparecía la
+dirección del visitante, ahora el
+
+133
+00:08:24,086 --> 00:08:27,704
+registro pone ciento veintisiete, cero,
+cero, uno, que es como un
+
+134
+00:08:27,704 --> 00:08:32,047
+ordenador se llama a sí mismo. No tiene
+forma de saber desde dónde la visitan.
+
+135
+00:08:32,447 --> 00:08:36,063
+Esas páginas son la Dark Web. La Deep Web
+es mucho más grande, porque
+
+136
+00:08:36,063 --> 00:08:39,312
+incluye todo lo que no aparece en un
+buscador, como tu correo.
+
+137
+00:08:39,712 --> 00:08:43,330
+En la Dark Web hay de todo. Están los
+mercados donde se venden datos
+
+138
+00:08:43,330 --> 00:08:47,000
+robados, pero también hay medios como la
+BBC, que tiene ahí una copia
+
+139
+00:08:47,000 --> 00:08:50,829
+de sus noticias para que se puedan leer en
+los países donde la bloquean.
+
+140
+00:08:51,230 --> 00:08:55,804
+Y hay muchísimas estafas, porque si nadie
+sabe quién es el vendedor, tampoco sabes a
+
+141
+00:08:55,804 --> 00:09:00,269
+quién reclamar. Si algún día entras por
+curiosidad, no compres ni descargues nada.
+
+142
+00:09:04,009 --> 00:09:07,062
+Con todo lo que hemos visto parece que
+nadie te puede encontrar,
+
+143
+00:09:07,062 --> 00:09:09,971
+pero Tor tiene límites. Vamos con los
+cuatro más importantes.
+
+144
+00:09:10,371 --> 00:09:13,050
+El primero es que se nota que lo estás
+utilizando. Tu
+
+145
+00:09:13,050 --> 00:09:15,780
+proveedor no sabe qué visitas, pero ve que
+te conectas
+
+146
+00:09:15,780 --> 00:09:18,509
+a un nodo de Tor, porque la lista de nodos
+es pública.
+
+147
+00:09:18,909 --> 00:09:23,352
+En dos mil trece, un estudiante de Harvard
+utilizó Tor para enviar amenazas
+
+148
+00:09:23,352 --> 00:09:27,794
+de bomba falsas y librarse de un examen.
+La universidad miró quién se había
+
+149
+00:09:27,794 --> 00:09:31,939
+conectado a Tor desde su wifi, el FBI
+habló con él y acabó confesando.
+
+150
+00:09:32,340 --> 00:09:36,173
+El segundo eres tú. Si entras en una
+página con tu cuenta o escribes tu
+
+151
+00:09:36,173 --> 00:09:40,276
+nombre, ya le has dicho quién eres, aunque
+tu dirección esté bien escondida.
+
+152
+00:09:40,676 --> 00:09:44,107
+El tercero es tu navegador. Una página
+puede reconocerte por el
+
+153
+00:09:44,107 --> 00:09:47,539
+tamaño de la ventana, el idioma o los
+tipos de letra que tienes
+
+154
+00:09:47,539 --> 00:09:50,754
+instalados, porque esa combinación la
+tiene muy poca gente.
+
+155
+00:09:51,153 --> 00:09:55,560
+Por eso el navegador de Tor intenta que
+todos sus usuarios parezcan iguales. Si
+
+156
+00:09:55,560 --> 00:09:59,911
+le cambias cosas o le añades extensiones,
+vuelves a ser distinto de los demás.
+
+157
+00:10:00,312 --> 00:10:04,201
+Y el cuarto es el más difícil de evitar.
+Si alguien vigila a la vez tu
+
+158
+00:10:04,201 --> 00:10:08,313
+conexión y la de la página, puede comparar
+a qué hora pasa cada cosa. Cada
+
+159
+00:10:08,313 --> 00:10:12,202
+vez que tú envías algo, a la página le
+llega algo un instante después.
+
+160
+00:10:12,602 --> 00:10:16,718
+Si coincide muchas veces, ya sabe que eres
+tú, sin haber descifrado nada. Pero para
+
+161
+00:10:16,718 --> 00:10:20,635
+eso hay que vigilar muchos puntos de
+internet, y eso lo pueden hacer muy pocos.
+
+162
+00:10:24,376 --> 00:10:28,274
+Usarlo es legal en España, y lo utilizan
+periodistas o personas que viven en
+
+163
+00:10:28,274 --> 00:10:32,173
+países con censura. Lo que es delito fuera
+de Tor, también es delito dentro.
+
+164
+00:10:32,572 --> 00:10:35,784
+Volvemos al hospital. Le han robado la
+contraseña de recepción y
+
+165
+00:10:35,784 --> 00:10:39,196
+puede acabar en una de esas páginas, así
+que lo primero es cambiarla
+
+166
+00:10:39,196 --> 00:10:42,106
+hoy mismo, y en todos los sitios donde
+estuviera repetida.
+
+167
+00:10:42,506 --> 00:10:45,384
+Después conviene activar la verificación
+en dos pasos, que
+
+168
+00:10:45,384 --> 00:10:48,211
+además de la contraseña te pide un código
+del móvil. Así,
+
+169
+00:10:48,211 --> 00:10:50,889
+aunque alguien la compre, le sigue
+faltando el código.
+
+170
+00:10:51,289 --> 00:10:53,895
+Y puede haber más contraseñas robadas sin
+que nadie
+
+171
+00:10:53,895 --> 00:10:56,347
+lo sepa. Para eso hay servicios que
+vigilan esas
+
+172
+00:10:56,347 --> 00:10:59,156
+páginas y avisan cuando aparece un correo
+del hospital.
+
+173
+00:10:59,557 --> 00:11:02,808
+Tú también puedes mirar los tuyos. Hay una
+web gratuita que se
+
+174
+00:11:02,808 --> 00:11:06,059
+llama Have I Been Pwned, donde escribes tu
+correo y te dice en
+
+175
+00:11:06,059 --> 00:11:09,047
+qué filtraciones ha salido. Te la dejo en
+la descripción.
+
+176
+00:11:09,447 --> 00:11:12,790
+En resumen, Tor reparte la información
+entre tres nodos para
+
+177
+00:11:12,790 --> 00:11:15,798
+que ninguno sepa a la vez quién eres y qué
+visitas. Te
+
+178
+00:11:15,798 --> 00:11:19,029
+esconde la dirección, y del resto te
+tienes que ocupar tú.
+
+179
+00:11:22,743 --> 00:11:26,209
+Y en el próximo vídeo, a recepción le
+llega un correo con una factura que
+
+180
+00:11:26,209 --> 00:11:29,533
+en realidad es un programa. Vamos a ver
+qué hace sin llegar a abrirlo.
+
+181
+00:11:29,932 --> 00:11:32,936
+Suscríbete para no perdértelo, y si te ha
+quedado alguna duda
+
+182
+00:11:32,936 --> 00:11:35,792
+sobre Tor, déjamela en los comentarios.
+¡Hasta el próximo!
